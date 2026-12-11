@@ -6,7 +6,13 @@ This personal data mining project builds a reproducible baseline for estimating 
 
 The target is an **estimated market value**, not a player's true price or a transfer-fee prediction.
 
-## V1 pipeline
+## Tech stack
+
+Python, pandas, scikit-learn, joblib, and Jupyter notebooks.
+
+## Features
+
+### V1 pipeline
 
 1. Load and validate the public Transfermarkt CSV files.
 2. Select Premier League (`GB1`) appearances from one season.
@@ -17,22 +23,9 @@ The target is an **estimated market value**, not a player's true price or a tran
 
 V1 predictors are `age`, `goals`, `assists`, `minutes_played`, and `position`. The target is `market_value_eur`.
 
-## Project structure
+## Quick start
 
-```text
-data/raw/             Source CSV files (not committed)
-data/processed/       Model-ready data (not committed)
-models/               Serialized fitted pipelines (not committed)
-notebooks/01_eda.ipynb
-reports/figures/      Generated plots (not committed)
-src/load_data.py      Loading and schema validation
-src/preprocess.py     Filtering, aggregation and dataset construction
-src/features.py       Feature definitions and sklearn preprocessing
-src/train.py          Train/test split, training and artifact output
-src/evaluate.py       Regression metrics and diagnostic plot
-```
-
-## Data
+### Data
 
 Download the CSV version of the public [Transfermarkt datasets repository](https://github.com/dcaribou/transfermarkt-datasets) and place these files in `data/raw/`:
 
@@ -43,7 +36,7 @@ Download the CSV version of the public [Transfermarkt datasets repository](https
 
 Only the listed columns are required; additional source columns are ignored. Raw data is intentionally excluded from Git because of its size and independent update cycle. Record the dataset version or download date in your own experiment notes when producing results.
 
-## Setup and usage
+### Setup and usage
 
 From the repository root:
 
@@ -66,6 +59,21 @@ The first command creates `data/processed/model_data.csv`. The second writes:
 
 CLI paths and split settings can be changed with `python -m src.preprocess --help` and `python -m src.train --help`.
 
+## Project structure
+
+```text
+data/raw/             Source CSV files (not committed)
+data/processed/       Model-ready data (not committed)
+models/               Serialized fitted pipelines (not committed)
+notebooks/01_eda.ipynb
+reports/figures/      Generated plots (not committed)
+src/load_data.py      Loading and schema validation
+src/preprocess.py     Filtering, aggregation and dataset construction
+src/features.py       Feature definitions and sklearn preprocessing
+src/train.py          Train/test split, training and artifact output
+src/evaluate.py       Regression metrics and diagnostic plot
+```
+
 ## Methodological choices
 
 - A valuation must be dated on or before the reference date, which prevents future target information from entering the dataset.
@@ -86,4 +94,3 @@ Transfermarkt values are community-informed estimates. They are affected by info
 - Evaluate with historical/forward season splits.
 - Add richer but defensible features without leaking valuation information.
 - Build a small Streamlit interface after the modelling workflow is stable.
-
